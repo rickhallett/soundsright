@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Artifacts — SoundsRight{% endblock %}
+
+{% block content %}
+<h1>Artifacts</h1>
+
+<div class="filter-tabs">
+    <a href="/score/{{ client.slug }}/artifacts?token={{ token }}&status=pending_score"
+       class="tab {% if status_filter == 'pending_score' %}active{% endif %}">
+        Unscored
+    </a>
+    <a href="/score/{{ client.slug }}/artifacts?token={{ token }}&status=scored"
+       class="tab {% if status_filter == 'scored' %}active{% endif %}">
+        Scored
+    </a>
+</div>
+
+{% if artifacts %}
+<div class="artifact-list">
+    {% for artifact in artifacts %}
+    <div class="artifact-card">
+        <h3>{{ artifact.prompt }}</h3>
+        <p class="artifact-preview">{{ artifact.generated_text[:200] }}{% if artifact.generated_text|length > 200 %}...{% endif %}</p>
+        {% if artifact.status == "pending_score" %}
+        <a href="/score/{{ client.slug }}/artifact/{{ artifact.id }}?token={{ token }}" class="btn">
+            Score
+        </a>
+        {% else %}
+        <span class="score-badge">Scored</span>
+        {% endif %}
+    </div>
+    {% endfor %}
+</div>
+
+{% if has_next %}
+<a href="/score/{{ client.slug }}/artifacts?token={{ token }}&status={{ status_filter }}&page={{ page + 1 }}"
+   class="btn"
+   hx-get="/score/{{ client.slug }}/artifacts?token={{ token }}&status={{ status_filter }}&page={{ page + 1 }}"
+   hx-target="main"
+   hx-swap="innerHTML">
+    Next Page
+</a>
+{% endif %}
+{% else %}
+<p>No artifacts found.</p>
+{% endif %}
+{% endblock %}

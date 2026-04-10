@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard — SoundsRight{% endblock %}
+
+{% block content %}
+<h1>{{ client.name }}</h1>
+
+<div class="unscored-count">
+    <span class="big-number">{{ unscored_count }}</span>
+    <span>artifacts awaiting scoring</span>
+</div>
+
+{% if unscored_count > 0 %}
+<a href="/score/{{ client.slug }}/artifacts?token={{ token }}&status=pending_score" class="btn">
+    Start Scoring
+</a>
+{% endif %}
+
+{% if recent_scores %}
+<h2>Recent Scores</h2>
+<ul class="score-list">
+    {% for score in recent_scores %}
+    <li>
+        <span class="score-badge">{{ score.score }}/10</span>
+        {{ score.dimension.name if score.dimension else "" }}
+    </li>
+    {% endfor %}
+</ul>
+{% endif %}
+{% endblock %}

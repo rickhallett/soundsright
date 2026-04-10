@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Score — SoundsRight{% endblock %}
+
+{% block content %}
+<h1>{{ artifact.prompt }}</h1>
+
+<div class="artifact-text">{{ artifact.generated_text }}</div>
+
+<form hx-post="/score/{{ client.slug }}/artifact/{{ artifact.id }}/submit?token={{ token }}"
+      hx-target="main"
+      hx-swap="innerHTML">
+
+    {% for dim in dimensions %}
+    <div class="dimension">
+        <label for="score_{{ dim.id }}">
+            <strong>{{ dim.label }}</strong>
+        </label>
+        <p class="dim-description">{{ dim.description }}</p>
+        <div class="slider-row">
+            <input type="range"
+                   id="score_{{ dim.id }}"
+                   name="score_{{ dim.id }}"
+                   min="1" max="10" value="5"
+                   oninput="document.getElementById('val_{{ dim.id }}').textContent = this.value">
+            <span id="val_{{ dim.id }}" class="slider-value">5</span>
+        </div>
+    </div>
+    {% endfor %}
+
+    <div class="dimension">
+        <label for="feedback"><strong>Feedback (optional)</strong></label>
+        <textarea id="feedback" name="feedback" rows="3" placeholder="Any notes on this artifact..."></textarea>
+    </div>
+
+    <button type="submit" class="btn">Submit Scores</button>
+</form>
+{% endblock %}

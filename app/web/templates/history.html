@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}History — SoundsRight{% endblock %}
+
+{% block content %}
+<h1>Score History</h1>
+
+{% if scored_artifacts %}
+<div class="artifact-list">
+    {% for artifact in scored_artifacts %}
+    <div class="artifact-card">
+        <h3>{{ artifact.prompt }}</h3>
+        <p class="artifact-preview">{{ artifact.generated_text[:200] }}{% if artifact.generated_text|length > 200 %}...{% endif %}</p>
+        <div class="scores-row">
+            {% for score in artifact_scores.get(artifact.id|string, []) %}
+            <span class="score-badge">
+                {{ score.dimension.name if score.dimension else "" }}: {{ score.score }}/10
+            </span>
+            {% endfor %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p>No scored artifacts yet.</p>
+{% endif %}
+{% endblock %}
