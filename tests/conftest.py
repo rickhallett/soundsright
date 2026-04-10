@@ -8,7 +8,12 @@ from app.main import app
 from app.models import Client
 
 
-TEST_DB_URL = "postgresql://soundsright:soundsright@localhost:5432/soundsright_test"
+import os
+
+TEST_DB_URL = os.environ.get(
+    "SOUNDSRIGHT_TEST_DATABASE_URL",
+    "postgresql://soundsright:soundsright@localhost:5433/soundsright_test",
+)
 
 
 @pytest.fixture(scope="session")
