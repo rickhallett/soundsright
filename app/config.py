@@ -2,7 +2,7 @@ from pydantic_settings import BaseSettings
 
 
 class Settings(BaseSettings):
-    database_url: str = "postgresql://soundsright:soundsright@localhost:5432/soundsright"
+    database_url: str = "postgresql://soundsright:soundsright@localhost:5434/soundsright"
     redis_url: str = "redis://localhost:6379/1"
     anthropic_api_key: str = ""
     openai_api_key: str = ""
