@@ -1,0 +1,53 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: soundsright
+  namespace: soundsright
+  labels:
+    app: soundsright
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: soundsright
+  template:
+    metadata:
+      labels:
+        app: soundsright
+    spec:
+      containers:
+        - name: app
+          image: localhost:5000/soundsright:dev
+          command: ["uv", "run", "uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8080"]
+          ports:
+            - containerPort: 8080
+          envFrom:
+            - secretRef:
+                name: soundsright-secrets
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "250m"
+            limits:
+              memory: "512Mi"
+              cpu: "500m"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
+
+        - name: worker
+          image: localhost:5000/soundsright:dev
+          command: ["uv", "run", "celery", "-A", "app.celery_app:celery", "worker", "-Q", "corpus,rubric,generate,score", "--loglevel=info"]
+          envFrom:
+            - secretRef:
+                name: soundsright-secrets
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "250m"
+            limits:
+              memory: "512Mi"
+              cpu: "500m"
