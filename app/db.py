@@ -41,8 +41,7 @@ def migrate():
 
     with engine.connect() as conn:
         for sql_file in sql_files:
-            print(f"Applying {sql_file.name}...")
             sql = sql_file.read_text()
             conn.execute(text(sql))
+            print(f"Applied: {sql_file.name}")
         conn.commit()
-        print(f"Applied {len(sql_files)} migration(s).")
